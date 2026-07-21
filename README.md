@@ -1,16 +1,41 @@
-# React + Vite
+# Multi-Step React Hook Form with Zod 📝⚡
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A robust React application built with [Vite](https://vitejs.dev/) that demonstrates how to build a complex, multi-step registration wizard. This project leverages the power of **React Hook Form** for state management and **Zod** for strict, schema-based validation.
 
-Currently, two official plugins are available:
+## 🌟 Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Handling large forms can be overwhelming for users and difficult for developers to manage. This repository solves that by breaking a large registration form down into manageable steps (e.g., Account Details vs. Address Details). It showcases how to validate only the fields relevant to the current step before allowing the user to proceed.
 
-## React Compiler
+## ✨ Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **🧙‍♂️ Multi-Step Wizard Logic (`RegistrationWizard.jsx`):** 
+    *   Smoothly transitions between different form sections (handling "Next" and "Previous" steps).
+*   **🎯 Dynamic Zod Validation:** 
+    *   Uses `zodResolver` to swap validation schemas dynamically based on the active step.
+*   **✅ Step-by-Step Trigger Validation:** 
+    *   Utilizes React Hook Form's `trigger()` function to force validation on specific fields (like `username`, `email`, `password` for step 1, and `street`, `city`, `zipCode` for step 2) before advancing the form state.
+*   **👆 Touched Mode Validation:** 
+    *   Form fields are validated instantly as the user interacts with them (`mode: "onTouched"`), providing immediate UI feedback.
 
-## Expanding the ESLint configuration
+## 📂 Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+Multi_Step_React_hook_form/
+├── node_modules/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── pages/
+│   │   └── RegistrationWizard.jsx
+│   ├── routes/
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── README.md
+└── vite.config.js
